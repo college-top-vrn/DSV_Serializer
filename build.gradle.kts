@@ -4,15 +4,15 @@ plugins {
 }
 
 group = "top.college"
-version = "0.1"
+version = "0.6"
 
 publishing {
     publications {
         create<MavenPublication>("mavenJava") {
             from(components["java"])
-            groupId = "top.college"
-            artifactId = "dsv_serializer"
-            version = "0.1"
+            groupId = group.toString()
+            artifactId = rootProject.name
+            version = version.toString()
         }
     }
     repositories {

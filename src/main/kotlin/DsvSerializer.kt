@@ -7,21 +7,27 @@ object DsvSerializer {
 
         val builderNames = StringBuilder()
         for(prop in properties) {
-            prop.getter.findAnnotation<DsvIgnore>() ?: continue
+            val ignore = prop.getter.findAnnotation<DsvIgnore>()
+            if (ignore != null) {
+                continue
+            }
 
             val name = prop.name
-            builderNames.append("${name}${delimiter}")
+            builderNames.append("$name$delimiter")
         }
 
         val builderValues = StringBuilder()
         for(prop in properties) {
-            prop.getter.findAnnotation<DsvIgnore>() ?: continue
+            val ignore = prop.getter.findAnnotation<DsvIgnore>()
+            if (ignore != null) {
+                continue
+            }
 
             val value = prop.getter.call(obj)!!
-            builderValues.append("${value}${delimiter}")
+            builderValues.append("$value$delimiter")
         }
 
-        val result = "${builderNames}\n${builderValues}"
+        val result = "$builderNames\n$builderValues"
         return result
     }
 }
